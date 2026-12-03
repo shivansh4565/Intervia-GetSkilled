@@ -11,7 +11,6 @@ Intervia is an AI-powered mock interview platform designed to help candidates pr
 - **Interview History:** Access previously completed interview sessions.
 - **Resume Analysis:** Upload your resume to support personalized interview preparation.
 - **Male and Female AI Interviewers:** Choose between available interviewer experiences.
-- **Light and Dark Mode:** Switch between the original green-and-white theme and a black-and-white dark theme.
 - **PDF Reports:** Download interview performance reports.
 
 ## 🛠️ Tech Stack
