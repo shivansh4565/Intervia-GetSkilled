@@ -1,67 +1,150 @@
-# Intervia — AI Voice Mock Interview Platform
+# Intervia – AI Mock Interview Platform
 
-Intervia is a full-stack AI-powered voice mock interview platform built with React 19, Vite, Tailwind CSS, Node.js, Express, MongoDB, Firebase Authentication, and Google Gemini (`gemini-2.5-flash`).
+Intervia is an AI-powered mock interview platform designed to help candidates practice interviews, improve their communication skills, and evaluate their technical knowledge through interactive AI-driven interview sessions.
 
-## Features
+## 🚀 Features
 
-- **Configurable Interview Setup**: Target role (including custom roles), multi-skill selection, difficulty (`Easy` / `Medium` / `Hard`), question count (`5` / `10` / `15`), interview type (`Technical` / `HR` / `Behavioral` / `Mixed`), optional company & job description, and PDF resume analysis.
-- **AI Voice Interviewer**:
-  - Male and female AI interviewer video avatars (`male-ai.mp4`, `female-ai.mp4`).
-  - Browser `SpeechSynthesis` TTS with auto-playback, repeat, stop, and voice selection.
-  - Browser `SpeechRecognition` STT with live interim + final transcripts, editable transcript box, permission/unsupported-browser/network error handling, and manual text fallback.
-  - Explicit voice state machine: `READY`, `SPEAKING`, `LISTENING`, `PROCESSING`, `ANSWER_REVIEW`, `COMPLETED`, `ERROR`.
-- **MongoDB Session Persistence & Recovery**:
-  - Active interviews are persisted in MongoDB (`currentQuestionIndex`, `sessionStatus`, `startedAt`, `completedAt`, `duration`).
-  - Refreshing the page detects and offers to resume an interrupted session.
-- **Genuine Gemini Evaluation**:
-  - Weighted rubric: Technical Accuracy (30%), Depth (25%), Relevance (20%), Clarity (15%), Communication (10%).
-  - Structured JSON validation, timeouts, and bounded retries.
-  - **No fake scores**: If Gemini fails, the candidate's answer is preserved, evaluation status is marked `failed`, and the user can retry evaluation.
-- **Modular Question Provider & MargdarshakAI Boundary**:
-  - `server/services/questionProvider/` supports `gemini`, `margdarshak` (adapter), and `mock`.
-  - **MargdarshakAI Integration Boundary**: Official MargdarshakAI API credentials/documentation are not configured in this environment, so `margdarshakProvider.js` transparently falls back to representative mock questions without reverse-engineering private endpoints.
-- **Performance Reports & PDF Export**:
-  - Persisted backend report with overall score out of 100, Recharts rubric breakdown, strengths, weaknesses, missing concepts, suggested answers, preparation recommendations, and `jsPDF` export.
-- **Security & Authorization**:
-  - Firebase ID token verification (`isAuth.js`) on all protected routes.
-  - Ownership enforcement (`{ _id, userId: req.userId }`) on all interview read/write/report endpoints.
+- **AI-Powered Interviews:** Generate interview questions based on role, experience, and interview type.
+- **Voice-Based Interaction:** Interact with the AI interviewer using speech recognition and text-to-speech.
+- **AI Answer Evaluation:** Receive AI-generated feedback and performance analysis.
+- **Interview Reports:** View performance scores, question-wise feedback, strengths, and improvement areas.
+- **Interview History:** Access previously completed interview sessions.
+- **Resume Analysis:** Upload your resume to support personalized interview preparation.
+- **Male and Female AI Interviewers:** Choose between available interviewer experiences.
+- **Light and Dark Mode:** Switch between the original green-and-white theme and a black-and-white dark theme.
+- **PDF Reports:** Download interview performance reports.
 
-## Tech Stack
+## 🛠️ Tech Stack
 
-- **Frontend**: React 19, Vite, Tailwind CSS, Framer Motion, React Router, Redux Toolkit, Firebase Auth, Axios, Recharts, jsPDF
-- **Backend**: Node.js, Express 5, MongoDB, Mongoose, Firebase Admin SDK, `@google/genai` (`gemini-2.5-flash`), Razorpay
+### Frontend
+- React.js
+- Vite
+- Tailwind CSS
+- Redux Toolkit
+- React Router
+- Framer Motion
+- Recharts
+- Firebase Authentication
 
-## Setup Instructions
+### Backend
+- Node.js
+- Express.js
+- MongoDB
+- Mongoose
+- Google Gemini API
+- Firebase Admin SDK
 
-### 1. Backend (`server/`)
-```bash
-cd server
-npm install
-cp .env.example .env
-# Fill in MONGO_URI, GEMINI_API_KEY, FIREBASE_SERVICE_ACCOUNT_BASE64, CORS_ORIGINS
-npm run dev
+## 📁 Project Structure
+
+```text
+Intervia/
+├── client/
+│   ├── src/
+│   │   ├── Components/
+│   │   ├── Pages/
+│   │   ├── Utils/
+│   │   └── redux/
+│   └── package.json
+│
+├── server/
+│   ├── config/
+│   ├── controllers/
+│   ├── middlewares/
+│   ├── models/
+│   ├── routes/
+│   ├── utils/
+│   └── index.js
+│
+└── README.md
 ```
 
-### 2. Frontend (`client/`)
+## ⚙️ Installation and Setup
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/shivansh4565/Intervia.git
+cd Intervia
+```
+
+### 2. Install frontend dependencies
+
 ```bash
 cd client
 npm install
-cp .env.example .env
-# Set VITE_API_BASE_URL=http://localhost:3000 and Firebase config
+```
+
+Create a `client/.env` file and configure your Firebase client credentials:
+
+```env
+VITE_FIREBASE_API_KEY=
+VITE_FIREBASE_AUTH_DOMAIN=
+VITE_FIREBASE_PROJECT_ID=
+VITE_FIREBASE_STORAGE_BUCKET=
+VITE_FIREBASE_MESSAGING_SENDER_ID=
+VITE_FIREBASE_APP_ID=
+```
+
+Start the frontend:
+
+```bash
 npm run dev
 ```
 
-## API Routes (`/api/interview`)
+### 3. Install backend dependencies
 
-- `POST /resume` — Extract structured profile & text from uploaded PDF resume
-- `POST /generate-questions` / `POST /create` — Create a new interview session
-- `GET /active` — Retrieve the user's most recent `in_progress` interview
-- `GET /get-interview` — List user's interview history
-- `GET /report/:id` — Get persisted performance report (ownership-checked)
-- `GET /:id` — Get interview details (ownership-checked)
-- `POST /submit-answer` — Save answer & run Gemini evaluation
-- `POST /evaluate-answer` — Retry Gemini evaluation for a saved answer
-- `POST /skip-question` — Mark question as skipped
-- `POST /finish` — Complete interview and generate persisted report
-- `GET /health` — Server health check
-#
+Open another terminal:
+
+```bash
+cd server
+npm install
+```
+
+Create a `server/.env` file:
+
+```env
+PORT=5000
+MONGODB_URL=
+FIREBASE_SERVICE_ACCOUNT_BASE64=
+GEMINI_API_KEY=
+```
+
+Add your actual credentials locally. Never commit secrets to GitHub.
+
+Start the backend:
+
+```bash
+npm run dev
+```
+
+## 🔐 Environment Variables
+
+Configure the following environment variables before running the application:
+
+| Variable | Purpose |
+|---|---|
+| `MONGODB_URL` | MongoDB database connection |
+| `FIREBASE_SERVICE_ACCOUNT_BASE64` | Firebase Admin service account |
+| `GEMINI_API_KEY` | Google Gemini API access |
+| `VITE_FIREBASE_API_KEY` | Firebase client configuration |
+| `VITE_FIREBASE_AUTH_DOMAIN` | Firebase authentication domain |
+| `VITE_FIREBASE_PROJECT_ID` | Firebase project ID |
+| `VITE_FIREBASE_STORAGE_BUCKET` | Firebase storage bucket |
+| `VITE_FIREBASE_MESSAGING_SENDER_ID` | Firebase messaging sender ID |
+| `VITE_FIREBASE_APP_ID` | Firebase application ID |
+
+## 🎯 Project Objective
+
+The objective of Intervia is to make interview preparation more accessible through AI-powered question generation, voice-based practice, automated feedback, and performance tracking.
+
+## 👨‍💻 Developer
+
+**Shivansh Saxena**
+
+- GitHub: https://github.com/shivansh4565
+- LinkedIn: https://www.linkedin.com/in/s4565/
+- Portfolio: https://shivansh-ai-dev.vercel.app/
+
+---
+
+*Built to make interview preparation smarter with AI.*
